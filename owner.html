@@ -726,7 +726,7 @@ faq1A:{ar:"اختاري منتجاتك من القائمة وزيديهم للس
   ofWilayaLbl:{ar:"الولاية *",fr:"Wilaya *"},
   ofWilayaPh:{ar:"اختاري الولاية",fr:"Choisis la wilaya"},
   ofCommuneLbl:{ar:"البلدية *",fr:"Commune *"},
-  ofIgLbl:{ar:"حساب الإنستغرام تاعك",fr:"Ton compte Instagram"},
+  ofIgLbl:{ar:"حساب الإنستغرام تاعك *",fr:"Ton compte Instagram *"},
   ofNotesLbl:{ar:"ملاحظات (اختياري)",fr:"Remarques (facultatif)"},
   ofPayNote:{ar:"💳 الدفع بالتحويل (Virement obligatoire) — نبعثولك تفاصيل الحساب في الخاص بعد تأكيد الطلبية.",fr:"💳 Paiement par virement (obligatoire) — les détails du compte te sont envoyés en DM après confirmation."},
   ofSubmit:{ar:"أكدي الطلبية",fr:"Confirmer la commande"},
@@ -740,6 +740,18 @@ faq1A:{ar:"اختاري منتجاتك من القائمة وزيديهم للس
   ofErrPhone:{ar:"اكتبي رقم تيليفون صحيح (9 أرقام على الأقل)",fr:"Écris un numéro de téléphone valide (9 chiffres minimum)"},
   ofErrWilaya:{ar:"اختاري الولاية",fr:"Choisis la wilaya"},
   ofErrCommune:{ar:"اكتبي البلدية",fr:"Écris la commune"},
+  ofErrIgEmpty:{ar:"اكتبي حساب الإنستغرام تاعك — لازم باش نتواصلو معاك",fr:"Écris ton compte Instagram — il est nécessaire pour te contacter"},
+  ofErrIg:{ar:"حساب الإنستغرام غالط — اكتبيه كيما راهو: @username (حروف وأرقام ونقاط و_ برك، بلا فراغات)",fr:"Compte Instagram invalide — écris-le tel quel : @username (lettres, chiffres, points et _ uniquement, sans espaces)"},
+  ofIgHint:{ar:"اكتبيه كيما راهو في إنستغرام — @username",fr:"Écris-le tel quel sur Instagram — @username"},
+  ofConfirmTitle:{ar:"أكّدي معلوماتك",fr:"Vérifie tes informations"},
+  ofConfirmIgAsk:{ar:"هاذا هو حسابك؟",fr:"C'est bien ton compte ?"},
+  ofConfirmName:{ar:"الاسم",fr:"Nom"},
+  ofConfirmPhone:{ar:"تيليفونك",fr:"Ton téléphone"},
+  ofConfirmAddr:{ar:"العنوان",fr:"Adresse"},
+  ofConfirmDeliv:{ar:"التوصيل",fr:"Livraison"},
+  ofConfirmNote:{ar:"تأكدي مليح من حساب الإنستغرام والتيليفون — بيهم نتواصلو معاك بعد الطلبية.",fr:"Vérifie bien ton Instagram et ton téléphone — c'est par là qu'on te contactera après la commande."},
+  ofConfirmSend:{ar:"✅ أكّد الطلبية",fr:"✅ Confirmer la commande"},
+  ofConfirmFix:{ar:"صحّحي",fr:"Corriger"},
   ofErrSend:{ar:"ما قدرناش نبعثو الطلبية درك — عاودي جرّبي",fr:"Impossible d'envoyer la commande — réessaie"},
   ofSending:{ar:"جارٍ إرسال الطلبية…",fr:"Envoi de la commande…"},
   ofSumItems:{ar:"المنتجات",fr:"Produits"},
@@ -1233,6 +1245,7 @@ function lpdRenderOrders(){
     if(o.status === "done") acts += '<button class="tg" type="button" data-ordst="' + o.id + '|archived">' + T("ordArchive") + '</button>';
     if(o.status === "cancelled" || o.status === "archived") acts += '<button class="tg" type="button" data-ordst="' + o.id + '|new">' + T("ordRestore") + '</button>';
     acts += '<button class="tg danger" type="button" data-orddel="' + o.id + '">' + T("ordDelete") + '</button>';
+    var grand = (o.total != null && o.delivery_fee != null) ? o.total + o.delivery_fee : o.total;
     return '<div class="ord"><div class="oh"><div><div class="onm">' + lpdEsc(o.name) + '</div>' +
       '<div class="odt">#' + String(o.id).replace(/-/g, "").slice(0, 8).toUpperCase() + ' • ' + ordDate(o.created_at) + '</div></div>' +
       ordStatusPill(o.status) + '</div>' +
@@ -1244,6 +1257,7 @@ function lpdRenderOrders(){
       '<div class="row"><span>' + T("ordTotal") + '</span><b>' + (o.total != null ? fmt(o.total) : "Prix en DM") + '</b></div>' +
       '<div class="row"><span>🚚</span><b>' + (o.method === "stopdesk" ? T("ordMethodStop") : T("ordMethodHome")) + (o.delivery_delay ? ' (' + lpdEsc(o.delivery_delay) + ')' : '') + '</b></div>' +
       '<div class="row"><span>' + T("ordDeliv") + '</span><b>' + (o.delivery_fee != null ? fmt(o.delivery_fee) : "Prix en DM") + '</b></div>' +
+      '<div class="row"><span>' + T("ofSumTotal") + '</span><b>' + (grand != null ? fmt(grand) : "Prix en DM") + '</b></div>' +
       '</div>' +
       '<div class="oitems"><b>' + T("ordItems") + ':</b><br>' + items + '</div>' +
       '<div class="oacts">' + callBtn + igBtn + acts + '</div></div>';
