@@ -922,7 +922,7 @@ body.has-cart #toast{bottom:96px}
           <button class="btn btn-gold" id="btnInstallApp" type="button">⬇️ ثبّتي التطبيق</button>
           <button class="btn btn-ghost" id="btnEnablePush" type="button">🔔 فعّلي التنبيهات</button>
         </div>
-        <div id="iosSteps" style="display:none;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.9">
+        <div id="iosSteps" style="display:block;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.9">
           <b>التثبيت على آيفون:</b><br>
           1️⃣ افتحي رابط الموقع في <b>Safari</b><br>
           2️⃣ اضغطي زر <b>المشاركة</b> (المربع مع السهم لفوق)<br>
@@ -2176,7 +2176,7 @@ function urlB64ToU8(s){
 function lpdUpdatePushUI(){
   var st = $("#pushStatus"); if(!st) return;
   var ios = lpdIsIOS();
-  var steps = $("#iosSteps"); if(steps) steps.style.display = ios && !lpdIsStandalone() ? "block" : "none";
+  var steps = $("#iosSteps"); if(steps) steps.style.display = "block";
   var inst = $("#btnInstallApp"); if(inst) inst.style.display = lpdIsStandalone() ? "none" : "";
   if(lpdIsStandalone()) st.textContent = "✅ التطبيق مثبّت في الشاشة الرئيسية — فعّلي التنبيهات من الزر لتحت.";
   else if(ios) st.textContent = "📱 آيفون: ثبّتي التطبيق من Safari (الخطوات لتحت)، من بعد افتحيه من الأيقونة وفعّلي التنبيهات.";
