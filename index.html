@@ -844,7 +844,7 @@ body.has-cart #toast{bottom:96px}
             </div>
             <p id="ofMethodNote" style="color:var(--muted);font-size:13px;margin-top:7px"></p>
           </div>
-          <div class="fld"><label for="ofIg" data-i18n="ofIgLbl">حساب الإنستغرام تاعك</label><input id="ofIg" type="text" dir="ltr" autocomplete="off" placeholder="@username"></div>
+          <div class="fld"><label for="ofIg" data-i18n="ofIgLbl">حساب الإنستغرام تاعك *</label><input id="ofIg" type="text" dir="ltr" autocomplete="off" placeholder="@username"><p style="color:var(--muted);font-size:12.5px;margin-top:5px" data-i18n="ofIgHint">اكتبيه كيما راهو في إنستغرام — @username</p></div>
           <div class="fld"><label for="ofNotes" data-i18n="ofNotesLbl">ملاحظات (اختياري)</label><textarea id="ofNotes" placeholder="تفاصيل التصميم، الألوان، التاريخ اللي تحبيه…"></textarea></div>
           <div id="ofSummary" style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:10px"></div>
           <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px" data-i18n="ofPayNote">💳 الدفع بالتحويل (Virement obligatoire) — نبعثولك تفاصيل الحساب في الخاص بعد تأكيد الطلبية.</p>
@@ -852,6 +852,17 @@ body.has-cart #toast{bottom:96px}
           <button class="btn btn-ghost wfull" id="orderBack" style="margin-top:9px" data-i18n="ofBack">رجعي للسلة</button>
           <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:10px"><a href="https://ig.me/m/lespetitsdetailsart" target="_blank" rel="noopener" data-i18n="ofDmAlt">ولا اطلبي في إنستغرام</a></p>
         </div>
+      </div>
+      <div id="orderConfirm" style="display:none">
+        <h4 style="font-size:19px;font-weight:900;margin-bottom:4px" data-i18n="ofConfirmTitle">أكّدي معلوماتك</h4>
+        <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px" data-i18n="ofConfirmNote">تأكدي مليح من حساب الإنستغرام والتيليفون — بيهم نتواصلو معاك بعد الطلبية.</p>
+        <div style="text-align:center;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:16px 12px;margin-bottom:12px">
+          <div style="font-size:13.5px;color:var(--muted);margin-bottom:2px" data-i18n="ofConfirmIgAsk">هاذا هو حسابك؟</div>
+          <div id="ofConfirmIg" dir="ltr" style="font-size:30px;font-weight:900;color:var(--pink);word-break:break-all;line-height:1.2">@…</div>
+        </div>
+        <div id="ofConfirmRows" style="background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px"></div>
+        <button class="btn btn-gold wfull" id="confirmSend" data-i18n="ofConfirmSend">✅ أكّد الطلبية</button>
+        <button class="btn btn-ghost wfull" id="confirmFix" style="margin-top:9px" data-i18n="ofConfirmFix">صحّحي</button>
       </div>
       <div id="orderSuccess" style="display:none;text-align:center;padding:10px 0">
         <div style="font-size:44px">✅</div>
@@ -1185,7 +1196,7 @@ faq1A:{ar:"اختاري منتجاتك من القائمة وزيديهم للس
   ofWilayaLbl:{ar:"الولاية *",fr:"Wilaya *"},
   ofWilayaPh:{ar:"اختاري الولاية",fr:"Choisis la wilaya"},
   ofCommuneLbl:{ar:"البلدية *",fr:"Commune *"},
-  ofIgLbl:{ar:"حساب الإنستغرام تاعك",fr:"Ton compte Instagram"},
+  ofIgLbl:{ar:"حساب الإنستغرام تاعك *",fr:"Ton compte Instagram *"},
   ofNotesLbl:{ar:"ملاحظات (اختياري)",fr:"Remarques (facultatif)"},
   ofPayNote:{ar:"💳 الدفع بالتحويل (Virement obligatoire) — نبعثولك تفاصيل الحساب في الخاص بعد تأكيد الطلبية.",fr:"💳 Paiement par virement (obligatoire) — les détails du compte te sont envoyés en DM après confirmation."},
   ofSubmit:{ar:"أكدي الطلبية",fr:"Confirmer la commande"},
@@ -1199,6 +1210,18 @@ faq1A:{ar:"اختاري منتجاتك من القائمة وزيديهم للس
   ofErrPhone:{ar:"اكتبي رقم تيليفون صحيح (9 أرقام على الأقل)",fr:"Écris un numéro de téléphone valide (9 chiffres minimum)"},
   ofErrWilaya:{ar:"اختاري الولاية",fr:"Choisis la wilaya"},
   ofErrCommune:{ar:"اكتبي البلدية",fr:"Écris la commune"},
+  ofErrIgEmpty:{ar:"اكتبي حساب الإنستغرام تاعك — لازم باش نتواصلو معاك",fr:"Écris ton compte Instagram — il est nécessaire pour te contacter"},
+  ofErrIg:{ar:"حساب الإنستغرام غالط — اكتبيه كيما راهو: @username (حروف وأرقام ونقاط و_ برك، بلا فراغات)",fr:"Compte Instagram invalide — écris-le tel quel : @username (lettres, chiffres, points et _ uniquement, sans espaces)"},
+  ofIgHint:{ar:"اكتبيه كيما راهو في إنستغرام — @username",fr:"Écris-le tel quel sur Instagram — @username"},
+  ofConfirmTitle:{ar:"أكّدي معلوماتك",fr:"Vérifie tes informations"},
+  ofConfirmIgAsk:{ar:"هاذا هو حسابك؟",fr:"C'est bien ton compte ?"},
+  ofConfirmName:{ar:"الاسم",fr:"Nom"},
+  ofConfirmPhone:{ar:"تيليفونك",fr:"Ton téléphone"},
+  ofConfirmAddr:{ar:"العنوان",fr:"Adresse"},
+  ofConfirmDeliv:{ar:"التوصيل",fr:"Livraison"},
+  ofConfirmNote:{ar:"تأكدي مليح من حساب الإنستغرام والتيليفون — بيهم نتواصلو معاك بعد الطلبية.",fr:"Vérifie bien ton Instagram et ton téléphone — c'est par là qu'on te contactera après la commande."},
+  ofConfirmSend:{ar:"✅ أكّد الطلبية",fr:"✅ Confirmer la commande"},
+  ofConfirmFix:{ar:"صحّحي",fr:"Corriger"},
   ofErrSend:{ar:"ما قدرناش نبعثو الطلبية درك — عاودي جرّبي",fr:"Impossible d'envoyer la commande — réessaie"},
   ofSending:{ar:"جارٍ إرسال الطلبية…",fr:"Envoi de la commande…"},
   ofSumItems:{ar:"المنتجات",fr:"Produits"},
@@ -1509,11 +1532,13 @@ function showOrderForm(){
   var cs = document.querySelector('#cartModal [data-i18n="cartSub"]'); if(cs) cs.style.display = "none";
   $("#orderForm").style.display = "block";
   $("#orderSuccess").style.display = "none";
+  hideOrderConfirm();
   syncMethodUI();
 }
 function showCartList(){
   var f = $("#orderForm"); if(f) f.style.display = "none";
   var s = $("#orderSuccess"); if(s) s.style.display = "none";
+  hideOrderConfirm();
   ["#cartList", "#cartDmNote", "#cartCheckout", "#cartClear"].forEach(function(s2){
     var el = document.querySelector(s2); if(el) el.style.display = "";
   });
@@ -1542,33 +1567,75 @@ function checkout(){
   if(!cm.classList.contains("on")) openCartSheet();
   showOrderForm();
 }
+/* ---- Instagram handle: normalize + validate (required field) ---- */
+function normIg(raw){
+  var v = String(raw || "").trim();
+  if(!v) return "";
+  var m = v.match(/(?:instagram\.com\/|ig\.me\/m\/)([A-Za-z0-9._]+)/i);
+  if(m) v = m[1];
+  v = v.replace(/^@+/, "").replace(/\/+$/, "").trim();
+  return v;
+}
+function validIg(h){
+  if(!h || h.length > 30) return false;
+  if(h.indexOf("..") !== -1) return false;
+  return /^[A-Za-z0-9]([A-Za-z0-9._]{0,28}[A-Za-z0-9])?$/.test(h);
+}
 function submitOrder(){
-  var sb = window.lpdSb;
   var name = $("#ofName").value.trim();
   var phone = $("#ofPhone").value.replace(/[^0-9+]/g, "");
   var wilayaCode = selWilayaCode();
   var wilaya = selWilayaName();
   var commune = $("#ofCommune").value.trim();
-  var ig = $("#ofIg").value.trim().replace(/^@/, "");
+  var igRaw = $("#ofIg").value;
   var notes = $("#ofNotes").value.trim();
   var bad = null;
   if(!name) bad = "ofErrName";
   else if(phone.replace(/\D/g, "").length < 9) bad = "ofErrPhone";
   else if(wilayaCode == null) bad = "ofErrWilaya";
   else if(!commune) bad = "ofErrCommune";
+  else if(!normIg(igRaw)) bad = "ofErrIgEmpty";
+  else if(!validIg(normIg(igRaw))) bad = "ofErrIg";
   if(bad){ toast(T(bad), true); return; }
+  var ig = normIg(igRaw);
+  $("#ofIg").value = "@" + ig; /* show the normalized handle back in the form */
+  window._orderDraft = {name: name, phone: phone, wilaya: wilaya, wilaya_code: wilayaCode,
+    method: selMethod(), commune: commune, instagram: ig, notes: notes, items: orderItems()};
+  showOrderConfirm();
+}
+function showOrderConfirm(){
+  var d = window._orderDraft; if(!d) return;
+  $("#ofConfirmIg").textContent = "@" + d.instagram;
+  var s = pricedSum();
+  var dl = selDeliv();
+  var rows = "";
+  rows += '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>' + T("ofConfirmName") + '</span><b>' + lpdEsc(d.name) + '</b></div>';
+  rows += '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>' + T("ofConfirmPhone") + '</span><b dir="ltr">' + lpdEsc(d.phone) + '</b></div>';
+  rows += '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>' + T("ofConfirmAddr") + '</span><b>' + lpdEsc(d.wilaya + " — " + d.commune) + '</b></div>';
+  rows += '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>' + T("ofConfirmDeliv") + ' — ' + (d.method === "stopdesk" ? T("ofMethodStop") : T("ofMethodHome")) + (dl.delay ? ' (' + lpdEsc(dl.delay) + ')' : '') + '</span><b>' + (dl.fee == null ? "Prix en DM" : fmt(dl.fee)) + '</b></div>';
+  rows += '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>' + T("ofSumItems") + ' (' + d.items.length + ')</span><b>' + (s > 0 ? fmt(s) : "Prix en DM") + '</b></div>';
+  var tot = s > 0 ? fmt(s + (dl.fee || 0)) : (dl.fee != null ? fmt(dl.fee) + " + Prix en DM" : "Prix en DM");
+  rows += '<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0 0;border-top:1px dashed var(--line);margin-top:7px"><span>' + T("ofSumTotal") + '</span><b>' + tot + '</b></div>';
+  $("#ofConfirmRows").innerHTML = rows;
+  $("#orderForm").style.display = "none";
+  $("#orderSuccess").style.display = "none";
+  $("#orderConfirm").style.display = "block";
+}
+function hideOrderConfirm(){ var c = $("#orderConfirm"); if(c) c.style.display = "none"; }
+function sendOrder(){
+  var d = window._orderDraft; if(!d) return;
+  var sb = window.lpdSb;
   if(!sb){ toast(T("ofErrSend"), true); return; }
-  var btn = $("#orderSubmit");
+  var btn = $("#confirmSend");
   btn.disabled = true; btn.textContent = T("ofSending");
-  var payload = {name: name, phone: phone, wilaya: wilaya, wilaya_code: wilayaCode, method: selMethod(), commune: commune,
-    instagram: ig, notes: notes, items: orderItems()};
-  sb.rpc("lpd_create_order", {p_order: payload}).then(function(res){
-    btn.disabled = false; btn.textContent = T("ofSubmit");
+  sb.rpc("lpd_create_order", {p_order: d}).then(function(res){
+    btn.disabled = false; btn.textContent = T("ofConfirmSend");
     if(res.error){ toast(T("ofErrSend") + " — " + res.error.message, true); return; }
     var ref = String(res.data || "").replace(/-/g, "").slice(0, 8).toUpperCase();
     $("#ofRef").textContent = ref || "—";
-    $("#orderForm").style.display = "none";
+    $("#orderConfirm").style.display = "none";
     $("#orderSuccess").style.display = "block";
+    window._orderDraft = null;
     cart = {}; syncCartUI();
     /* fallback push: the DB trigger is the primary sender; this covers a
        missed/failed trigger. The function dedupes by order id. */
@@ -1577,6 +1644,8 @@ function submitOrder(){
 }
 /* wire the order form (DOM is ready: this script sits at the end of body) */
 $("#orderSubmit").addEventListener("click", submitOrder);
+$("#confirmSend").addEventListener("click", sendOrder);
+$("#confirmFix").addEventListener("click", function(){ hideOrderConfirm(); $("#orderForm").style.display = "block"; });
 $("#orderBack").addEventListener("click", showCartList);
 $("#ofWilaya").addEventListener("change", syncMethodUI);
 $$('input[name="ofMethod"]').forEach(function(r){ r.addEventListener("change", renderOrderSummary); });
