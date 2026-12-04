@@ -1637,7 +1637,14 @@ function sendOrder(){
     $("#orderConfirm").style.display = "none";
     $("#orderSuccess").style.display = "block";
     window._orderDraft = null;
-    cart = {}; syncCartUI();
+    cart = {}; /* NB: do NOT call syncCartUI() here — renderCart() closes the
+      cart modal when the cart is empty, which would hide the success panel
+      before the customer ever sees it. Update the cart bar manually. */
+    renderCartSheet();
+    $("#cbCount").textContent = "0";
+    $("#cbTotal").textContent = totalText();
+    $("#cartBar").classList.remove("on");
+    document.body.classList.remove("has-cart");
     /* fallback push: the DB trigger is the primary sender; this covers a
        missed/failed trigger. The function dedupes by order id. */
     try{ sb.functions.invoke("send-order-push", {body: {order_id: res.data, source: "page"}}).catch(function(){}); }catch(_){}
