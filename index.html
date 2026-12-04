@@ -1589,15 +1589,16 @@ function submitOrder(){
   var commune = $("#ofCommune").value.trim();
   var igRaw = $("#ofIg").value;
   var notes = $("#ofNotes").value.trim();
+  var igN = normIg(igRaw);
   var bad = null;
   if(!name) bad = "ofErrName";
   else if(phone.replace(/\D/g, "").length < 9) bad = "ofErrPhone";
   else if(wilayaCode == null) bad = "ofErrWilaya";
   else if(!commune) bad = "ofErrCommune";
-  else if(!normIg(igRaw)) bad = "ofErrIgEmpty";
-  else if(!validIg(normIg(igRaw))) bad = "ofErrIg";
+  else if(!igRaw.trim()) bad = "ofErrIgEmpty";
+  else if(!validIg(igN)) bad = "ofErrIg";
   if(bad){ toast(T(bad), true); return; }
-  var ig = normIg(igRaw);
+  var ig = igN;
   $("#ofIg").value = "@" + ig; /* show the normalized handle back in the form */
   window._orderDraft = {name: name, phone: phone, wilaya: wilaya, wilaya_code: wilayaCode,
     method: selMethod(), commune: commune, instagram: ig, notes: notes, items: orderItems()};
