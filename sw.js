@@ -15,14 +15,14 @@ self.addEventListener("push", function (e) {
       tag: "lpd-order",
       renotify: true,
       vibrate: [200, 100, 200],
-      data: { url: "./" }
+      data: { url: "owner.html" }
     })
   );
 });
 
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
-  var url = (e.notification.data && e.notification.data.url) || "./";
+  var url = (e.notification.data && e.notification.data.url) || "owner.html";
   e.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
       for (var i = 0; i < list.length; i++) {
