@@ -456,6 +456,17 @@ body.has-cart #toast{bottom:96px}
 .ord .oacts .tg.go{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border-color:transparent}
 .ord .oacts .tg.danger{color:#C0392B;border-color:rgba(192,57,43,.4)}
 #delivTable .dm-rows .row span{font-weight:700}
+#delivTable .dv-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#delivTable table.dv-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:540px}
+#delivTable table.dv-table th,#delivTable table.dv-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+#delivTable table.dv-table thead th{background:var(--panel2);font-weight:800;font-size:12.5px;color:var(--gold2)}
+#delivTable table.dv-table td.num,#delivTable table.dv-table th.num{text-align:center;white-space:nowrap}
+#delivTable table.dv-table tbody tr:nth-child(even) td{background:rgba(214,51,108,.045)}
+#delivTable .dv-search{width:100%;max-width:420px;display:block;margin:0 auto 12px;padding:11px 16px;border:1px solid var(--line2);border-radius:99px;background:var(--panel);color:var(--ink);font-size:14.5px;font-family:inherit}
+.mchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:99px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;background:var(--panel)}
+.mchip input{accent-color:var(--pink)}
+.mchip:has(input:disabled){opacity:.45;cursor:not-allowed}
+.mchip:has(input:checked){border-color:var(--pink);background:rgba(214,51,108,.08)}
 #ordFilters .chip.on{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border-color:transparent}
 #pushSec .owner-note{margin-bottom:0}
 </style>
@@ -701,9 +712,14 @@ body.has-cart #toast{bottom:96px}
       <div class="sec-head reveal">
         <div class="lat serif-i">Livraison</div>
         <h2 data-i18n="delivH2">التوصيل <span class="gold">والأسعار</span></h2>
-        <p data-i18n="delivP">أسعار التوصيل حسب الولاية — اختاري ولايتك في فورم الطلب ويبانلك السعر أوتوماتيك.</p>
+        <p data-i18n="delivP">أسعار التوصيل LEOPARD EXPRESS حسب الولاية — اختاري ولايتك وطريقة التوصيل في فورم الطلب ويبانلك السعر والمدة أوتوماتيك.</p>
       </div>
-      <div class="reveal" id="delivTable" style="max-width:640px;margin:0 auto"></div>
+      <div class="reveal" style="max-width:680px;margin:0 auto">
+        <p style="text-align:center;font-weight:900;margin-bottom:12px">🚚 <span dir="ltr">LEOPARD EXPRESS</span></p>
+        <input id="delivSearch" class="dv-search" type="search" placeholder="حوّسي على ولايتك…" aria-label="بحث في التوصيل">
+        <div id="delivTable"></div>
+        <p data-i18n="delivMissing" style="text-align:center;color:var(--muted);font-size:13px;margin-top:12px">الولايات 33 إليزي، 37 تندوف، 50 برج باجي مختار، 56 جانت: السعر في DM — نأكدوه معاك في الخاص.</p>
+      </div>
       <p class="reveal" data-i18n="delivNote" style="text-align:center;color:var(--muted);font-size:13.5px;margin-top:14px">الدفع بالتحويل (Virement obligatoire) — تفاصيل الحساب تتبعث في الخاص بعد تأكيد الطلبية.</p>
     </div>
   </section>
@@ -814,6 +830,15 @@ body.has-cart #toast{bottom:96px}
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
             <div class="fld"><label for="ofWilaya" data-i18n="ofWilayaLbl">الولاية *</label><select id="ofWilaya"></select></div>
             <div class="fld"><label for="ofCommune" data-i18n="ofCommuneLbl">البلدية *</label><input id="ofCommune" type="text" placeholder="مثال: بابا علي"></div>
+          </div>
+
+          <div class="fld" id="ofMethodBox">
+            <label data-i18n="ofMethodLbl">طريقة التوصيل *</label>
+            <div style="display:flex;gap:9px;flex-wrap:wrap" role="radiogroup">
+              <label class="mchip"><input type="radio" name="ofMethod" value="home" checked> <span data-i18n="ofMethodHome">🏠 إلى المنزل</span></label>
+              <label class="mchip"><input type="radio" name="ofMethod" value="stopdesk"> <span data-i18n="ofMethodStop">🏢 إلى المكتب (Stopdesk)</span></label>
+            </div>
+            <p id="ofMethodNote" style="color:var(--muted);font-size:13px;margin-top:7px"></p>
           </div>
           <div class="fld"><label for="ofIg" data-i18n="ofIgLbl">حساب الإنستغرام تاعك</label><input id="ofIg" type="text" dir="ltr" autocomplete="off" placeholder="@username"></div>
           <div class="fld"><label for="ofNotes" data-i18n="ofNotesLbl">ملاحظات (اختياري)</label><textarea id="ofNotes" placeholder="تفاصيل التصميم، الألوان، التاريخ اللي تحبيه…"></textarea></div>
@@ -933,8 +958,8 @@ body.has-cart #toast{bottom:96px}
       </div>
       <div class="form-sec" id="delivSec">
         <h4>🚚 أسعار التوصيل</h4>
-        <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px">سطر في كل ولاية: <span dir="ltr">Wilaya: prix</span> — خلي السعر فارغ إلا السعر في الخاص (Prix en DM).</p>
-        <div class="fld"><textarea id="delivEdit" rows="6" dir="ltr" placeholder="Alger: 400&#10;Oran: 600&#10;Constantine:"></textarea></div>
+        <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px">سطر في كل ولاية: <span dir="ltr">CODE: home / stopdesk</span> — مثال <span dir="ltr">16: 400 / 300</span>. خلي الخانة فارغة إلا السعر في الخاص (Prix en DM). أسماء الولايات والمدة يتحفظو كيما راهم.</p>
+        <div class="fld"><textarea id="delivEdit" rows="6" dir="ltr" placeholder="16: 400 / 300&#10;53: 1500 /&#10;33:"></textarea></div>
         <button class="btn btn-gold" id="delivSave" type="button">حفظ أسعار التوصيل</button>
       </div>
 
@@ -1131,9 +1156,24 @@ faq1A:{ar:"اختاري منتجاتك من القائمة وزيديهم للس
   cartEmpty:{ar:"السلة فارغة — زيدي منتجات قبل التأكيد",fr:"Le panier est vide — ajoute des produits d'abord"},
   navDeliv:{ar:"التوصيل",fr:"Livraison"},
   delivH2:{ar:"التوصيل <span class=\"gold\">والأسعار</span>",fr:"Livraison <span class=\"gold\">et tarifs</span>"},
-  delivP:{ar:"أسعار التوصيل حسب الولاية — اختاري ولايتك في فورم الطلب ويبانلك السعر أوتوماتيك.",fr:"Tarifs de livraison par wilaya — choisis ta wilaya dans le formulaire et le prix s'affiche automatiquement."},
+  delivP:{ar:"أسعار التوصيل LEOPARD EXPRESS حسب الولاية — اختاري ولايتك وطريقة التوصيل في فورم الطلب ويبانلك السعر والمدة أوتوماتيك.",fr:"Tarifs de livraison LEOPARD EXPRESS par wilaya — choisis ta wilaya et ton mode de livraison dans le formulaire, le prix et le délai s'affichent automatiquement."},
   delivNote:{ar:"الدفع بالتحويل (Virement obligatoire) — تفاصيل الحساب تتبعث في الخاص بعد تأكيد الطلبية.",fr:"Paiement par virement (obligatoire) — les détails du compte sont envoyés en DM après confirmation."},
   delivAll:{ar:"كل الولايات",fr:"Toutes les wilayas"},
+  delivSearchPh:{ar:"حوّسي على ولايتك…",fr:"Rechercher ta wilaya…"},
+  delivTHW:{ar:"الولاية",fr:"Wilaya"},
+  delivTHD:{ar:"المدة",fr:"Délai"},
+  delivTHH:{ar:"إلى المنزل",fr:"À domicile"},
+  delivTHS:{ar:"إلى المكتب",fr:"Au bureau"},
+  delivMissing:{ar:"الولايات 33 إليزي، 37 تندوف، 50 برج باجي مختار، 56 جانت: السعر في DM — نأكدوه معاك في الخاص.",fr:"Wilayas 33 Illizi, 37 Tindouf, 50 Bordj Badji Mokhtar, 56 Djanet : prix en DM — confirmé avec toi en DM."},
+  ofMethodLbl:{ar:"طريقة التوصيل *",fr:"Mode de livraison *"},
+  ofMethodHome:{ar:"🏠 إلى المنزل",fr:"🏠 À domicile"},
+  ofMethodStop:{ar:"🏢 إلى المكتب (Stopdesk)",fr:"🏢 Au bureau (Stopdesk)"},
+  ofMethodNA:{ar:"غير متوفر في هاذ الولاية — اختاري «إلى المنزل».",fr:"Non disponible dans cette wilaya — choisis « À domicile »."},
+  ofDelivDelay:{ar:"المدة",fr:"Délai"},
+  ofDelivDMNote:{ar:"السعر في DM — نأكدوه معاك في الخاص بعد الطلبية.",fr:"Prix en DM — confirmé avec toi en DM après la commande."},
+  ordMethodHome:{ar:"إلى المنزل",fr:"À domicile"},
+  ordMethodStop:{ar:"إلى المكتب",fr:"Au bureau"},
+
   ofTitle:{ar:"معلومات الطلبية",fr:"Informations de la commande"},
   ofSub:{ar:"عمّري معلوماتك — الطلبية توصل للمحل ديركت.",fr:"Remplis tes informations — la commande arrive directement à la boutique."},
   ofNameLbl:{ar:"الاسم واللقب *",fr:"Nom et prénom *"},
@@ -1392,11 +1432,58 @@ function syncDm(){
 
 /* ================= Premium checkout — order form saved to Supabase ================= */
 var WILAYAS = ["Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra", "Béchar", "Blida", "Bouira", "Tamanrasset", "Tébessa", "Tlemcen", "Tiaret", "Tizi Ouzou", "Alger", "Djelfa", "Jijel", "Sétif", "Saïda", "Skikda", "Sidi Bel Abbès", "Annaba", "Guelma", "Constantine", "Médéa", "Mostaganem", "M'Sila", "Mascara", "Ouargla", "Oran", "El Bayadh", "Illizi", "Bordj Bou Arréridj", "Boumerdès", "El Tarf", "Tindouf", "Tissemsilt", "El Oued", "Khenchela", "Souk Ahras", "Tipaza", "Mila", "Aïn Defla", "Naâma", "Aïn Témouchent", "Ghardaïa", "Relizane", "Timimoun", "Bordj Badji Mokhtar", "Ouled Djellal", "Béni Abbès", "In Salah", "In Guezzam", "Touggourt", "Djanet", "El M'Ghair", "El Meniaa"];
+var DEFAULT_DELIVERY = [{"code": 1, "wilaya_fr": "Adrar", "wilaya_ar": "أدرار", "wilaya": "Adrar", "delay": "24h-72h", "home": 1200, "stopdesk": 900, "price": 1200}, {"code": 2, "wilaya_fr": "Chlef", "wilaya_ar": "الشلف", "wilaya": "Chlef", "delay": "24h", "home": 850, "stopdesk": 450, "price": 850}, {"code": 3, "wilaya_fr": "Laghouat", "wilaya_ar": "الأغواط", "wilaya": "Laghouat", "delay": "24h-48h", "home": 950, "stopdesk": 600, "price": 950}, {"code": 4, "wilaya_fr": "Oum el Bouaghi", "wilaya_ar": "أم البواقي", "wilaya": "Oum el Bouaghi", "delay": "24h", "home": 850, "stopdesk": 450, "price": 850}, {"code": 5, "wilaya_fr": "Batna", "wilaya_ar": "باتنة", "wilaya": "Batna", "delay": "24h", "home": 900, "stopdesk": 450, "price": 900}, {"code": 6, "wilaya_fr": "Béjaïa", "wilaya_ar": "بجاية", "wilaya": "Béjaïa", "delay": "24h", "home": 800, "stopdesk": 450, "price": 800}, {"code": 7, "wilaya_fr": "Biskra", "wilaya_ar": "بسكرة", "wilaya": "Biskra", "delay": "24h", "home": 950, "stopdesk": 550, "price": 950}, {"code": 8, "wilaya_fr": "Béchar", "wilaya_ar": "بشار", "wilaya": "Béchar", "delay": "24h-48h", "home": 950, "stopdesk": 650, "price": 950}, {"code": 9, "wilaya_fr": "Blida", "wilaya_ar": "البليدة", "wilaya": "Blida", "delay": "12h-24h", "home": 650, "stopdesk": 400, "price": 650}, {"code": 10, "wilaya_fr": "Bouira", "wilaya_ar": "البويرة", "wilaya": "Bouira", "delay": "24h", "home": 750, "stopdesk": 450, "price": 750}, {"code": 11, "wilaya_fr": "Tamanrasset", "wilaya_ar": "تمنراست", "wilaya": "Tamanrasset", "delay": "24h-72h", "home": 1500, "stopdesk": 1050, "price": 1500}, {"code": 12, "wilaya_fr": "Tébessa", "wilaya_ar": "تبسة", "wilaya": "Tébessa", "delay": "24h", "home": 900, "stopdesk": 500, "price": 900}, {"code": 13, "wilaya_fr": "Tlemcen", "wilaya_ar": "تلمسان", "wilaya": "Tlemcen", "delay": "24h", "home": 900, "stopdesk": 500, "price": 900}, {"code": 14, "wilaya_fr": "Tiaret", "wilaya_ar": "تيارت", "wilaya": "Tiaret", "delay": "24h", "home": 850, "stopdesk": 450, "price": 850}, {"code": 15, "wilaya_fr": "Tizi-Ouzou", "wilaya_ar": "تيزي وزو", "wilaya": "Tizi-Ouzou", "delay": "24h", "home": 750, "stopdesk": 450, "price": 750}, {"code": 16, "wilaya_fr": "Alger", "wilaya_ar": "الجزائر", "wilaya": "Alger", "delay": "1h-12h", "home": 400, "stopdesk": 300, "price": 400}, {"code": 17, "wilaya_fr": "Djelfa", "wilaya_ar": "الجلفة", "wilaya": "Djelfa", "delay": "24h", "home": 950, "stopdesk": 550, "price": 950}, {"code": 18, "wilaya_fr": "Jijel", "wilaya_ar": "جيجل", "wilaya": "Jijel", "delay": "24h", "home": 900, "stopdesk": 450, "price": 900}, {"code": 19, "wilaya_fr": "Sétif", "wilaya_ar": "سطيف", "wilaya": "Sétif", "delay": "24h", "home": 800, "stopdesk": 450, "price": 800}, {"code": 20, "wilaya_fr": "Saïda", "wilaya_ar": "سعيدة", "wilaya": "Saïda", "delay": "24h", "home": 900, "stopdesk": 550, "price": 900}, {"code": 21, "wilaya_fr": "Skikda", "wilaya_ar": "سكيكدة", "wilaya": "Skikda", "delay": "24h", "home": 900, "stopdesk": 450, "price": 900}, {"code": 22, "wilaya_fr": "Sidi Bel Abbès", "wilaya_ar": "سيدي بلعباس", "wilaya": "Sidi Bel Abbès", "delay": "24h", "home": 900, "stopdesk": 450, "price": 900}, {"code": 23, "wilaya_fr": "Annaba", "wilaya_ar": "عنابة", "wilaya": "Annaba", "delay": "24h", "home": 850, "stopdesk": 450, "price": 850}, {"code": 24, "wilaya_fr": "Guelma", "wilaya_ar": "قالمة", "wilaya": "Guelma", "delay": "24h", "home": 900, "stopdesk": 450, "price": 900}, {"code": 25, "wilaya_fr": "Constantine", "wilaya_ar": "قسنطينة", "wilaya": "Constantine", "delay": "24h", "home": 800, "stopdesk": 450, "price": 800}, {"code": 26, "wilaya_fr": "Médéa", "wilaya_ar": "المدية", "wilaya": "Médéa", "delay": "24h", "home": 800, "stopdesk": 450, "price": 800}, {"code": 27, "wilaya_fr": "Mostaganem", "wilaya_ar": "مستغانم", "wilaya": "Mostaganem", "delay": "24h", "home": 900, "stopdesk": 450, "price": 900}, {"code": 28, "wilaya_fr": "M'sila", "wilaya_ar": "المسيلة", "wilaya": "M'sila", "delay": "24h", "home": 850, "stopdesk": 500, "price": 850}, {"code": 29, "wilaya_fr": "Mascara", "wilaya_ar": "معسكر", "wilaya": "Mascara", "delay": "24h", "home": 900, "stopdesk": 450, "price": 900}, {"code": 30, "wilaya_fr": "Ouargla", "wilaya_ar": "ورقلة", "wilaya": "Ouargla", "delay": "24h", "home": 950, "stopdesk": 600, "price": 950}, {"code": 31, "wilaya_fr": "Oran", "wilaya_ar": "وهران", "wilaya": "Oran", "delay": "24h", "home": 800, "stopdesk": 450, "price": 800}, {"code": 32, "wilaya_fr": "El Bayadh", "wilaya_ar": "البيض", "wilaya": "El Bayadh", "delay": "24h", "home": 1050, "stopdesk": 650, "price": 1050}, {"code": 33, "wilaya_fr": "Illizi", "wilaya_ar": "إليزي", "wilaya": "Illizi", "delay": null, "home": null, "stopdesk": null, "price": null}, {"code": 34, "wilaya_fr": "Bordj Bou Arreridj", "wilaya_ar": "برج بوعريريج", "wilaya": "Bordj Bou Arreridj", "delay": "24h", "home": 800, "stopdesk": 450, "price": 800}, {"code": 35, "wilaya_fr": "Boumerdès", "wilaya_ar": "بومرداس", "wilaya": "Boumerdès", "delay": "12h-24h", "home": 700, "stopdesk": 400, "price": 700}, {"code": 36, "wilaya_fr": "El Tarf", "wilaya_ar": "الطارف", "wilaya": "El Tarf", "delay": "24h", "home": 850, "stopdesk": 450, "price": 850}, {"code": 37, "wilaya_fr": "Tindouf", "wilaya_ar": "تندوف", "wilaya": "Tindouf", "delay": null, "home": null, "stopdesk": null, "price": null}, {"code": 38, "wilaya_fr": "Tissemsilt", "wilaya_ar": "تيسمسيلت", "wilaya": "Tissemsilt", "delay": "24h", "home": 900, "stopdesk": 550, "price": 900}, {"code": 39, "wilaya_fr": "El Oued", "wilaya_ar": "الوادي", "wilaya": "El Oued", "delay": "24h", "home": 950, "stopdesk": 600, "price": 950}, {"code": 40, "wilaya_fr": "Khenchela", "wilaya_ar": "خنشلة", "wilaya": "Khenchela", "delay": "24h", "home": 900, "stopdesk": 550, "price": 900}, {"code": 41, "wilaya_fr": "Souk-Ahras", "wilaya_ar": "سوق أهراس", "wilaya": "Souk-Ahras", "delay": "24h", "home": 900, "stopdesk": 550, "price": 900}, {"code": 42, "wilaya_fr": "Tipaza", "wilaya_ar": "تيبازة", "wilaya": "Tipaza", "delay": "12h-24h", "home": 700, "stopdesk": 450, "price": 700}, {"code": 43, "wilaya_fr": "Mila", "wilaya_ar": "ميلة", "wilaya": "Mila", "delay": "24h", "home": 900, "stopdesk": 450, "price": 900}, {"code": 44, "wilaya_fr": "Aïn Defla", "wilaya_ar": "عين الدفلى", "wilaya": "Aïn Defla", "delay": "24h", "home": 900, "stopdesk": 450, "price": 900}, {"code": 45, "wilaya_fr": "Naâma", "wilaya_ar": "النعامة", "wilaya": "Naâma", "delay": "24h-48h", "home": 1000, "stopdesk": 600, "price": 1000}, {"code": 46, "wilaya_fr": "Aïn Témouchent", "wilaya_ar": "عين تموشنت", "wilaya": "Aïn Témouchent", "delay": "24h", "home": 900, "stopdesk": 550, "price": 900}, {"code": 47, "wilaya_fr": "Ghardaïa", "wilaya_ar": "غرداية", "wilaya": "Ghardaïa", "delay": "24h", "home": 950, "stopdesk": 600, "price": 950}, {"code": 48, "wilaya_fr": "Relizane", "wilaya_ar": "غليزان", "wilaya": "Relizane", "delay": "24h", "home": 900, "stopdesk": 450, "price": 900}, {"code": 49, "wilaya_fr": "Timimoun", "wilaya_ar": "تيميمون", "wilaya": "Timimoun", "delay": "24h-72h", "home": 1250, "stopdesk": 950, "price": 1250}, {"code": 50, "wilaya_fr": "Bordj Badji Mokhtar", "wilaya_ar": "برج باجي مختار", "wilaya": "Bordj Badji Mokhtar", "delay": null, "home": null, "stopdesk": null, "price": null}, {"code": 51, "wilaya_fr": "Ouled Djellal", "wilaya_ar": "أولاد جلال", "wilaya": "Ouled Djellal", "delay": "24h-48h", "home": 950, "stopdesk": 600, "price": 950}, {"code": 52, "wilaya_fr": "Béni Abbès", "wilaya_ar": "بني عباس", "wilaya": "Béni Abbès", "delay": "24h-48h", "home": 1000, "stopdesk": 900, "price": 1000}, {"code": 53, "wilaya_fr": "Aïn Salah", "wilaya_ar": "عين صالح", "wilaya": "Aïn Salah", "delay": "24h-72h", "home": 1500, "stopdesk": null, "price": 1500}, {"code": 54, "wilaya_fr": "Aïn Guezzam", "wilaya_ar": "عين قزام", "wilaya": "Aïn Guezzam", "delay": "24h-72h", "home": 1500, "stopdesk": null, "price": 1500}, {"code": 55, "wilaya_fr": "Touggourt", "wilaya_ar": "تقرت", "wilaya": "Touggourt", "delay": "24h-48h", "home": 950, "stopdesk": 650, "price": 950}, {"code": 56, "wilaya_fr": "Djanet", "wilaya_ar": "جانت", "wilaya": "Djanet", "delay": null, "home": null, "stopdesk": null, "price": null}, {"code": 57, "wilaya_fr": "El M'Ghair", "wilaya_ar": "المغير", "wilaya": "El M'Ghair", "delay": "24h-48h", "home": 950, "stopdesk": null, "price": 950}, {"code": 58, "wilaya_fr": "El Menia", "wilaya_ar": "المنيعة", "wilaya": "El Menia", "delay": "24h-48h", "home": 950, "stopdesk": null, "price": 950}];
+function delivRow(code){
+  var list = window.lpdDelivery || [];
+  code = parseInt(code, 10);
+  for(var i = 0; i < list.length; i++){ if(parseInt(list[i].code, 10) === code) return list[i]; }
+  return null;
+}
+function delivRowByName(name){
+  var list = window.lpdDelivery || [];
+  for(var i = 0; i < list.length; i++){
+    if(list[i].wilaya === name || list[i].wilaya_fr === name || list[i].wilaya_ar === name) return list[i];
+  }
+  return null;
+}
+function selMethod(){ var c = document.querySelector('input[name="ofMethod"]:checked'); return c ? c.value : "home"; }
+function selWilayaCode(){ var v = $("#ofWilaya").value; return v ? parseInt(v, 10) : null; }
+function selWilayaName(){
+  var code = selWilayaCode(); if(code == null) return "";
+  var r = delivRow(code); if(r) return r.wilaya_fr || r.wilaya || "";
+  return WILAYAS[code - 1] || "";
+}
+function selDeliv(){
+  var code = selWilayaCode();
+  var row = code == null ? null : delivRow(code);
+  if(!row) return {fee: null, delay: null};
+  var method = selMethod();
+  var fee = method === "stopdesk" ? row.stopdesk : (row.home != null ? row.home : row.price);
+  return {fee: fee == null ? null : fee, delay: row.delay || null};
+}
+function syncMethodUI(){
+  var code = selWilayaCode();
+  var row = code == null ? null : delivRow(code);
+  var stop = document.querySelector('input[name="ofMethod"][value="stopdesk"]');
+  var home = document.querySelector('input[name="ofMethod"][value="home"]');
+  var note = $("#ofMethodNote");
+  if(stop){
+    if(row && row.stopdesk == null){
+      stop.disabled = true;
+      if(stop.checked && home) home.checked = true;
+      if(note) note.textContent = T("ofMethodNA");
+    } else {
+      stop.disabled = false;
+      if(note) note.textContent = (!row && code != null) ? T("ofDelivDMNote") : "";
+    }
+  }
+  renderOrderSummary();
+}
 function lpdEsc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function wilayaFee(w){
-  var list = window.lpdDelivery || [];
-  for(var i = 0; i < list.length; i++){ if(list[i].wilaya === w) return list[i].price; }
-  return null;
+  var r = delivRowByName(w);
+  if(!r) return null;
+  return r.home != null ? r.home : (r.price != null ? r.price : null);
 }
 function orderItems(){
   return Object.keys(cart).map(function(id){
@@ -1407,8 +1494,8 @@ function orderItems(){
 function showOrderForm(){
   var sel = $("#ofWilaya");
   if(sel && !sel.options.length){
-    sel.innerHTML = '<option value="">— ' + T("ofWilayaPh") + ' —</option>' + WILAYAS.map(function(w, i){
-      return '<option value="' + lpdEsc(w) + '">' + (i + 1) + ' — ' + lpdEsc(w) + '</option>';
+    sel.innerHTML = '<option value="">— ' + T("ofWilayaPh") + ' —</option>' + DEFAULT_DELIVERY.map(function(r){
+      return '<option value="' + r.code + '">' + r.code + ' — ' + lpdEsc(r.wilaya_fr || r.wilaya || "") + (r.wilaya_ar ? ' / ' + lpdEsc(r.wilaya_ar) : '') + '</option>';
     }).join("");
   }
   ["#cartList", "#cartDmNote", "#cartCheckout", "#cartClear"].forEach(function(s){
@@ -1418,7 +1505,7 @@ function showOrderForm(){
   var cs = document.querySelector('#cartModal [data-i18n="cartSub"]'); if(cs) cs.style.display = "none";
   $("#orderForm").style.display = "block";
   $("#orderSuccess").style.display = "none";
-  renderOrderSummary();
+  syncMethodUI();
 }
 function showCartList(){
   var f = $("#orderForm"); if(f) f.style.display = "none";
@@ -1432,12 +1519,15 @@ function showCartList(){
 function renderOrderSummary(){
   var host = $("#ofSummary"); if(!host) return;
   var s = pricedSum();
-  var fee = wilayaFee($("#ofWilaya").value);
+  var code = selWilayaCode();
+  var d = selDeliv();
+  var method = selMethod();
   var rows = "";
   rows += '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>' + T("ofSumItems") + ' (' + orderItems().length + ')</span><b>' + (s > 0 ? fmt(s) : "Prix en DM") + '</b></div>';
-  rows += '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>' + T("ofSumDeliv") + '</span><b>' + (fee == null ? "Prix en DM" : fmt(fee)) + '</b></div>';
-  var tot = s > 0 ? fmt(s + (fee || 0)) : (fee != null ? fmt(fee) + " + Prix en DM" : "Prix en DM");
+  rows += '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>' + T("ofSumDeliv") + ' — ' + (method === "stopdesk" ? T("ofMethodStop") : T("ofMethodHome")) + (d.delay ? ' (' + lpdEsc(d.delay) + ')' : '') + '</span><b>' + (d.fee == null ? "Prix en DM" : fmt(d.fee)) + '</b></div>';
+  var tot = s > 0 ? fmt(s + (d.fee || 0)) : (d.fee != null ? fmt(d.fee) + " + Prix en DM" : "Prix en DM");
   rows += '<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0 0;border-top:1px dashed var(--line);margin-top:7px"><span>' + T("ofSumTotal") + '</span><b>' + tot + '</b></div>';
+  if(code != null && d.fee == null) rows += '<div style="color:var(--muted);font-size:12.5px;margin-top:6px">' + T("ofDelivDMNote") + '</div>';
   if(hasUnpriced()) rows += '<div style="color:var(--muted);font-size:12.5px;margin-top:6px">' + T("orderDmNote") + '</div>';
   host.innerHTML = rows;
 }
@@ -1452,20 +1542,21 @@ function submitOrder(){
   var sb = window.lpdSb;
   var name = $("#ofName").value.trim();
   var phone = $("#ofPhone").value.replace(/[^0-9+]/g, "");
-  var wilaya = $("#ofWilaya").value;
+  var wilayaCode = selWilayaCode();
+  var wilaya = selWilayaName();
   var commune = $("#ofCommune").value.trim();
   var ig = $("#ofIg").value.trim().replace(/^@/, "");
   var notes = $("#ofNotes").value.trim();
   var bad = null;
   if(!name) bad = "ofErrName";
   else if(phone.replace(/\D/g, "").length < 9) bad = "ofErrPhone";
-  else if(!wilaya) bad = "ofErrWilaya";
+  else if(wilayaCode == null) bad = "ofErrWilaya";
   else if(!commune) bad = "ofErrCommune";
   if(bad){ toast(T(bad), true); return; }
   if(!sb){ toast(T("ofErrSend"), true); return; }
   var btn = $("#orderSubmit");
   btn.disabled = true; btn.textContent = T("ofSending");
-  var payload = {name: name, phone: phone, wilaya: wilaya, commune: commune,
+  var payload = {name: name, phone: phone, wilaya: wilaya, wilaya_code: wilayaCode, method: selMethod(), commune: commune,
     instagram: ig, notes: notes, items: orderItems()};
   sb.rpc("lpd_create_order", {p_order: payload}).then(function(res){
     btn.disabled = false; btn.textContent = T("ofSubmit");
@@ -1483,25 +1574,41 @@ function submitOrder(){
 /* wire the order form (DOM is ready: this script sits at the end of body) */
 $("#orderSubmit").addEventListener("click", submitOrder);
 $("#orderBack").addEventListener("click", showCartList);
-$("#ofWilaya").addEventListener("change", renderOrderSummary);
+$("#ofWilaya").addEventListener("change", syncMethodUI);
+$$('input[name="ofMethod"]').forEach(function(r){ r.addEventListener("change", renderOrderSummary); });
 /* register the service worker so the site is installable as a PWA */
 if("serviceWorker" in navigator && window.location.protocol === "https:"){
   navigator.serviceWorker.register("sw.js").catch(function(){});
 }
 /* ================= Delivery table (public) ================= */
-window.lpdDelivery = window.lpdDelivery || [];
+window.lpdDelivery = (window.lpdDelivery && window.lpdDelivery.length) ? window.lpdDelivery : DEFAULT_DELIVERY;
 function renderDelivery(){
   var host = $("#delivTable"); if(!host) return;
+  var si = $("#delivSearch"); if(si) si.placeholder = T("delivSearchPh");
+  var q = (window._delivQ || "").toLowerCase();
   var list = window.lpdDelivery || [];
   if(!list.length){
     host.innerHTML = '<div class="dm-rows"><div class="row"><span>' + T("delivAll") + '</span><b>Prix en DM</b></div></div>';
     return;
   }
-  host.innerHTML = '<div class="dm-rows">' + list.map(function(r){
-    return '<div class="row"><span>' + lpdEsc(r.wilaya || "") + '</span><b>' + (r.price == null ? "Prix en DM" : fmt(r.price)) + '</b></div>';
-  }).join("") + '</div>';
+  var rows = list.filter(function(r){
+    if(!q) return true;
+    var hay = ((r.code || "") + " " + (r.wilaya_fr || "") + " " + (r.wilaya_ar || "") + " " + (r.wilaya || "")).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+  var html = '<div class="dv-wrap"><table class="dv-table"><thead><tr><th class="num">#</th><th>' + T("delivTHW") + '</th><th>' + T("delivTHD") + '</th><th class="num">' + T("delivTHH") + '</th><th class="num">' + T("delivTHS") + '</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    html += '<tr><td class="num">' + (r.code || "") + '</td><td><b>' + lpdEsc(r.wilaya_fr || r.wilaya || "") + '</b>' + (r.wilaya_ar ? ' <span style="color:var(--muted)">/ ' + lpdEsc(r.wilaya_ar) + '</span>' : '') + '</td><td dir="ltr">' + lpdEsc(r.delay || "—") + '</td><td class="num">' + (r.home != null ? fmt(r.home) : (r.price != null ? fmt(r.price) : "Prix en DM")) + '</td><td class="num">' + (r.stopdesk != null ? fmt(r.stopdesk) : "—") + '</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  if(!rows.length) html += '<p style="text-align:center;color:var(--muted);font-size:14px;margin-top:10px">—</p>';
+  host.innerHTML = html;
 }
 renderDelivery();
+(function(){
+  var si = $("#delivSearch");
+  if(si) si.addEventListener("input", function(){ window._delivQ = this.value; renderDelivery(); });
+})();
 
 /* ================= Owner gate — 4 fast taps on the logo ================= */
 var taps = [];
@@ -1666,7 +1773,7 @@ document.addEventListener("click", function(e){
   function applySettings(s){
     if(!s) return;
     window.lpdSettings = s;
-    window.lpdDelivery = Array.isArray(s.delivery) ? s.delivery : [];
+    if(Array.isArray(s.delivery) && s.delivery.length) window.lpdDelivery = s.delivery;
     if(window.renderDelivery) renderDelivery();
     if(s.instagram){
       var ig = String(s.instagram).replace(/^@/, "").trim();
@@ -2068,6 +2175,7 @@ function lpdRenderOrders(){
       (o.instagram ? '<div class="row"><span>📸</span><b dir="ltr">@' + lpdEsc(o.instagram.replace(/^@/, "")) + '</b></div>' : "") +
       (o.notes ? '<div class="row"><span>📝</span><b>' + lpdEsc(o.notes) + '</b></div>' : "") +
       '<div class="row"><span>' + T("ordTotal") + '</span><b>' + (o.total != null ? fmt(o.total) : "Prix en DM") + '</b></div>' +
+      '<div class="row"><span>🚚</span><b>' + (o.method === "stopdesk" ? T("ordMethodStop") : T("ordMethodHome")) + (o.delivery_delay ? ' (' + lpdEsc(o.delivery_delay) + ')' : '') + '</b></div>' +
       '<div class="row"><span>' + T("ordDeliv") + '</span><b>' + (o.delivery_fee != null ? fmt(o.delivery_fee) : "Prix en DM") + '</b></div>' +
       '</div>' +
       '<div class="oitems"><b>' + T("ordItems") + ':</b><br>' + items + '</div>' +
@@ -2142,20 +2250,36 @@ function lpdStartOrdersFeed(){
 function lpdRenderDelivEditor(){
   var ta = $("#delivEdit"); if(!ta) return;
   var list = window.lpdDelivery || [];
-  ta.value = list.map(function(r){ return (r.wilaya || "") + ": " + (r.price == null ? "" : r.price); }).join("\n");
+  var byCode = {};
+  list.forEach(function(r){ if(r.code != null) byCode[r.code] = r; });
+  ta.value = DEFAULT_DELIVERY.map(function(d){
+    var r = byCode[d.code] || d;
+    var hv = (r.home != null ? r.home : (r.price != null ? r.price : ""));
+    var sv = (r.stopdesk != null ? r.stopdesk : "");
+    return d.code + ": " + hv + " / " + sv;
+  }).join("\n");
 }
 $("#delivSave").addEventListener("click", function(){
   var sb = window.lpdSb; var cr = ownerCreds() || {};
   if(!sb){ toast("Supabase ما توفرش — ما تحفظش", true); return; }
   var arr = [];
+  var byCode = {};
+  (window.lpdDelivery || []).forEach(function(r){ if(r.code != null) byCode[r.code] = r; });
   $("#delivEdit").value.split("\n").forEach(function(line){
     var m = line.split(":");
-    var w = (m[0] || "").trim();
-    if(!w) return;
-    var p = (m.slice(1).join(":") || "").trim();
-    var v = p === "" ? null : parseInt(p, 10);
-    if(p !== "" && (isNaN(v) || v < 0)){ toast("السعر تاع «" + w + "» لازم يكون رقم", true); arr = null; return; }
-    arr.push({wilaya: w, price: v});
+    var code = parseInt((m[0] || "").trim(), 10);
+    if(isNaN(code)) return;
+    var parts = (m.slice(1).join(":") || "").split("/");
+    var hv = (parts[0] || "").trim(), sv = (parts[1] || "").trim();
+    var hnum = hv === "" ? null : parseInt(hv, 10);
+    var snum = sv === "" ? null : parseInt(sv, 10);
+    if((hv !== "" && (isNaN(hnum) || hnum < 0)) || (sv !== "" && (isNaN(snum) || snum < 0))){ toast("السعر تاع الولاية " + code + " لازم يكون رقم", true); arr = null; return; }
+    var base = byCode[code] || null;
+    if(!base){ for(var i = 0; i < DEFAULT_DELIVERY.length; i++){ if(DEFAULT_DELIVERY[i].code === code){ base = DEFAULT_DELIVERY[i]; break; } } }
+    if(!base) base = {code: code, wilaya_fr: "", wilaya_ar: "", delay: null};
+    arr.push({code: code, wilaya_fr: base.wilaya_fr || base.wilaya || "", wilaya_ar: base.wilaya_ar || "",
+      wilaya: base.wilaya_fr || base.wilaya || "", delay: base.delay || null,
+      home: hnum, stopdesk: snum, price: hnum});
   });
   if(arr === null) return;
   sb.rpc("lpd_upsert_delivery", {p_project: OWNER_PROJECT, p_code: cr.code, p_delivery: arr}).then(function(res){
