@@ -153,3 +153,8 @@ grant execute on function public.lpd_save_push_sub(jsonb) to anon, authenticated
 grant execute on function public.lpd_upsert_delivery(text, text, jsonb) to anon, authenticated;
 
 do $$ begin if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'lpd_orders') then alter publication supabase_realtime add table public.lpd_orders; end if; end $$;
+
+-- Fix 2026-12-04: service_role needs table privileges (RLS is on).
+grant select, insert, update, delete on public.lpd_orders to service_role;
+grant select, insert, update, delete on public.lpd_push_subs to service_role;
+grant select, insert, update, delete on public.lpd_push_log to service_role;
