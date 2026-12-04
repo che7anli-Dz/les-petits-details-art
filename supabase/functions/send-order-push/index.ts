@@ -18,7 +18,12 @@
 import webPush from "npm:web-push@3.6.7";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+// Service key: prefer the custom secret LPD_SERVICE_KEY (dashboard refuses
+// custom names starting with SUPABASE_), fall back to the platform default.
+const SERVICE_KEY =
+  Deno.env.get("LPD_SERVICE_KEY") ??
+  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ??
+  "";
 const VAPID_PUBLIC = Deno.env.get("VAPID_PUBLIC_KEY") ?? "";
 const VAPID_PRIVATE = Deno.env.get("VAPID_PRIVATE_KEY") ?? "";
 const VAPID_SUBJECT =
@@ -96,7 +101,16 @@ Deno.serve(async (req) => {
   const ordRes = await rest(
     `lpd_orders?id=eq.${encodeURIComponent(orderId)}&select=id,name,phone,wilaya,commune,instagram,items,total,delivery_fee,status,created_at`,
   );
-  if (!ordRes.ok) return json({ error: "order fetch failed" }, 502);
+  if (!ordRes.ok) {
+    return json(
+      {
+        error: "order fetch failed",
+        status: ordRes.status,
+        detail: (await ordRes.text()).slice(0, 300),
+      },
+      502,
+    );
+  }
   const orders = (await ordRes.json()) as Record<string, unknown>[];
   const order = orders?.[0];
   if (!order) return json({ error: "order not found", order_id: orderId }, 404);
