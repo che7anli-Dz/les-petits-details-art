@@ -1475,6 +1475,9 @@ function submitOrder(){
     $("#orderForm").style.display = "none";
     $("#orderSuccess").style.display = "block";
     cart = {}; syncCartUI();
+    /* fallback push: the DB trigger is the primary sender; this covers a
+       missed/failed trigger. The function dedupes by order id. */
+    try{ sb.functions.invoke("send-order-push", {body: {order_id: res.data, source: "page"}}).catch(function(){}); }catch(_){}
   });
 }
 /* wire the order form (DOM is ready: this script sits at the end of body) */
