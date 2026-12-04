@@ -440,21 +440,22 @@ body.has-cart #toast{bottom:96px}
 #codeModal .box,#ownerModal .box{width:100%;max-width:760px;max-height:none;overflow:visible;box-shadow:none;border:none;background:transparent;margin:0 auto}
 #ownerModal .box{max-width:760px}
 #overlay{display:none!important}
-.owner-top{display:flex;align-items:center;gap:12px;padding:18px 0 6px}
+.owner-top{position:static;display:flex;align-items:center;gap:12px;padding:18px 0 6px}
 .owner-top img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 14px rgba(231,84,128,.25)}
-.owner-top h1{font-size:20px;font-weight:900}
+.owner-top h1{font-size:18px;font-weight:900}
 .owner-top p{font-size:13px;color:var(--muted)}
 .owner-top .sp{flex:1}
+.owner-top .ttl{min-width:0}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="owner-top">
+  <div class="owner-top">
     <img src="icon-192.png" alt="Les Petits Détails">
-    <div><h1>Les Petits Détails de l'Art</h1><p>👑 لوحة المالكة — الطلبيات والتعديلات</p></div>
+    <div class="ttl"><h1>Les Petits Détails de l'Art</h1><p>👑 لوحة المالكة — الطلبيات والتعديلات</p></div>
     <span class="sp"></span>
     <a class="btn btn-ghost" href="./" style="text-decoration:none">🛍️ شوفي الموقع</a>
-  </header>
+  </div>
 
 <div class="modal" id="codeModal" role="dialog" aria-modal="true">
   <div class="box" style="width:min(440px,100%)">
